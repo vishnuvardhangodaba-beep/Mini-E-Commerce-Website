@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Success</title>
+</head>
+<body>
+
+<div class="checkout-container">
+
+    <h1>Checkout</h1>
+
+    <h3>Select Payment Method</h3>
+
+    <select id="payment-method">
+        <option value="">Choose Payment</option>
+        <option value="UPI">UPI</option>
+        <option value="Credit Card">Credit Card</option>
+        <option value="Debit Card">Debit Card</option>
+        <option value="Cash on Delivery">Cash on Delivery</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="placeOrder()">
+        Place Order
+    </button>
+
+</div>
+
+<script>
+
+function placeOrder(){
+
+    const payment =
+    document.getElementById(
+        "payment-method"
+    ).value;
+
+    if(payment === ""){
+        alert("Select Payment Method");
+        return;
+    }
+
+    const orders =
+    JSON.parse(
+        localStorage.getItem("orders")
+    ) || [];
+
+    orders.push({
+        date: new Date().toLocaleString(),
+        payment: payment
+    });
+
+    localStorage.setItem(
+        "orders",
+        JSON.stringify(orders)
+    );
+
+    localStorage.setItem(
+        "paymentMethod",
+        payment
+    );
+
+    window.location.href =
+    "success.html";
+}
+
+</script>
+
+</body>
+</html>

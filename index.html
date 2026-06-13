@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini E-Commerce</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+
+        <h1>🛒 My Shop</h1>
+
+        <div class="cart" onclick="toggleCart()">
+            🛒 Cart:
+            <span id="cart-count">0</span>
+        </div>
+
+        <div class="wishlist" onclick="toggleWishlist()">
+            ❤️ Wishlist:
+            <span id="wishlist-count">0</span>
+        </div>
+
+        <input type="text" id="search" placeholder="Search products...">
+
+    </header>
+
+    <!-- Category Filter -->
+    <select id="category-filter">
+        <option value="All">All Categories</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Accessories">Accessories</option>
+        <option value="Wearables">Wearables</option>
+    </select>
+
+    <!-- Sort Products -->
+    <select id="sort-products">
+        <option value="default">Sort By</option>
+        <option value="low-high">Price: Low to High</option>
+        <option value="high-low">Price: High to Low</option>
+        <option value="name">Name: A to Z</option>
+    </select>
+
+    <!-- Product List -->
+    <main>
+        <div id="product-list"></div>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast"></div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar">
+
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button onclick="toggleCart()">✖</button>
+        </div>
+
+        <div id="cart-items"></div>
+
+<input
+    type="text"
+    id="coupon-code"
+    placeholder="Enter Coupon"
+/>
+
+<button onclick="applyCoupon()">
+    Apply Coupon
+</button>
+
+<p id="discount-info"></p>
+
+<h3>Total: ₹<span id="total-price">0</span></h3>
+
+
+
+        <button id="checkout-btn">
+            Checkout
+        </button>
+
+        <button onclick="clearCart()" class="clear-btn">
+            Clear Cart
+        </button>
+
+    </div>
+
+    <!-- Wishlist Sidebar -->
+    <div id="wishlist-sidebar" class="cart-sidebar">
+
+        <div class="cart-header">
+            <h2>❤️ Wishlist</h2>
+            <button onclick="toggleWishlist()">✖</button>
+        </div>
+
+        <div id="wishlist-items"></div>
+
+    </div>
+
+
+
+    <div id="product-modal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal()">
+            &times;
+        </span>
+
+        <div id="modal-details"></div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+<footer>
+    <p>© 2026 Vishnu Vardhan | Mini E-Commerce Website</p>
+</footer>
+
+</body>
+
+</html>

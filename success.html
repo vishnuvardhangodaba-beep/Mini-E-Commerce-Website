@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Order Success</title>
+</head>
+
+<body>
+
+    <div style="text-align:center;margin-top:100px">
+
+        <h1>🎉 Order Placed Successfully!</h1>
+
+        <p id="payment-used"></p>
+
+        <a href="index.html">
+            Continue Shopping
+        </a>
+
+
+        <br><br>
+
+<a href="order-history.html">
+View Order History
+</a>
+
+
+    </div>
+
+    <br><br>
+
+
+
+
+    <script>
+
+        const payment =
+            localStorage.getItem(
+                "lastPaymentMethod"
+            );
+
+        document.getElementById(
+            "payment-used"
+        ).innerText =
+            "Payment Method: " + payment;
+
+    </script>
+
+</body>
+
+</html>

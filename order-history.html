@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Order History</title>
+</head>
+
+<body>
+
+<h1>📦 Order History</h1>
+
+<div id="orders"></div>
+
+<script>
+
+const orders =
+JSON.parse(
+localStorage.getItem("orders")
+) || [];
+
+const container =
+document.getElementById("orders");
+
+if(orders.length === 0){
+
+    container.innerHTML =
+    "<h3>No Orders Yet</h3>";
+
+}else{
+
+    orders.forEach(order=>{
+
+        container.innerHTML += `
+            <div style="
+            border:1px solid #ddd;
+            padding:10px;
+            margin:10px;
+            ">
+                <p>
+                Date:
+                ${order.date}
+                </p>
+
+                <p>
+                Payment:
+                ${order.payment}
+                </p>
+            </div>
+        `;
+    });
+}
+
+</script>
+
+</body>
+
+</html>
